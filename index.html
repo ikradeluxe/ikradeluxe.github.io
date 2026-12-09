@@ -100,7 +100,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(15,59,62,.92);backdrop-f
 /* how */
 .how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
 .how figure{margin:0}
-.how img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:160px 40px 40px 40px}
 .how figcaption{font-size:15px;color:#4c6a6c;margin-top:12px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:s}
 .steps li{display:grid;grid-template-columns:52px 1fr;gap:18px;align-items:start;counter-increment:s}
@@ -160,6 +159,32 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
 .foot a:hover{text-decoration:underline}
 .foot .logo{color:#fff}
 
+
+/* countdown */
+.count{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 16px 7px 10px;font-weight:600;font-size:15px;color:#ffe1cc;margin:0 0 22px}
+.count[hidden]{display:none}
+.count i{width:13px;height:13px;border-radius:50%;flex:none;background:radial-gradient(circle at 33% 28%,#fff4e6 0 8%,#ff8a45 28%,#ee4d16 65%,#a32806);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+/* magnifier */
+.lens{position:relative;aspect-ratio:1024/683;border-radius:160px 40px 40px 40px;overflow:hidden;cursor:crosshair;touch-action:pan-y;background:#e6d9d2;-webkit-tap-highlight-color:transparent}
+.lens img{width:100%;height:100%;object-fit:cover}
+.glass{position:absolute;left:60%;top:52%;width:clamp(120px,16vw,190px);aspect-ratio:1;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background-repeat:no-repeat;background-color:#e6d9d2;
+  border:4px solid rgba(255,255,255,.92);box-shadow:0 14px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25),inset 0 -14px 28px rgba(255,255,255,.22)}
+.glass::after{content:"";position:absolute;inset:8% 18% auto auto;width:28%;height:18%;border-radius:50%;background:rgba(255,255,255,.35);transform:rotate(30deg);filter:blur(2px)}
+/* squishy roe + bursts */
+.egg{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.eggs .egg.wob{animation:jelly .6s ease both}
+@keyframes jelly{0%{transform:scale(1)}30%{transform:scale(1.2,.82)}50%{transform:scale(.9,1.12)}70%{transform:scale(1.06,.95)}100%{transform:scale(1)}}
+.spark{position:fixed;z-index:200;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 33% 28%,#fff4e6 0 8%,#ff8a45 28%,#ee4d16 65%,#a32806);transition:transform .95s cubic-bezier(.15,.75,.35,1),opacity .95s ease-in}
+/* footer pond */
+footer{position:relative;overflow:hidden;padding-bottom:96px}
+.foot{position:relative;z-index:1}
+.flogo{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.pond{position:absolute;left:0;right:0;bottom:10px;height:70px;pointer-events:none}
+.pond .trout{position:absolute;left:0;bottom:0;width:150px;animation:cruise 18s linear infinite;opacity:.95}
+@keyframes cruise{0%{transform:translate(-170px,0)}25%{transform:translate(24vw,-10px)}50%{transform:translate(50vw,4px)}75%{transform:translate(76vw,-8px)}100%{transform:translate(calc(100vw + 20px),0)}}
+
 /* mobile bar */
 .mbar{display:none}
 
@@ -168,6 +193,7 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
   .langs{margin-left:auto}
   .hgrid,.how,.ogrid{grid-template-columns:minmax(0,1fr)}
   .htext{display:contents}
+  .count{order:0;justify-self:start;margin:0}
   .hero h1{order:1}.photo{order:2;margin:4px 0 36px;justify-self:stretch;max-width:none}.lead{order:3;margin:0}.ctas{order:4}
   .hgrid{gap:22px}
   .photo img{aspect-ratio:1/1;object-position:50% 22%;border-radius:32px 32px 32px 110px}
@@ -201,15 +227,20 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
   background:radial-gradient(130% 90% at 50% 35%,#18595e 0%,#0f3b3e 45%,#08221f 100%);
   animation:introOut .5s ease 2.35s forwards}
 #intro .rays{position:absolute;inset:-20% 0 0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.05) 0 40px,transparent 40px 130px);transform:skewX(-8deg);opacity:.7}
-#intro .fish{position:absolute;left:0;top:calc(46% - min(9vw,64px));width:min(74vw,520px);transform:translateX(-110%);animation:swim 2.3s cubic-bezier(.4,.05,.45,1) forwards;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));z-index:2}
-#intro .tail{transform-origin:46px 71px;animation:wag .26s ease-in-out infinite alternate}
-#intro .fin{transform-origin:312px 92px;animation:wag2 .4s ease-in-out infinite alternate}
+#intro .fish{position:absolute;left:0;top:calc(46% - min(11vw,80px));width:min(84vw,620px);transform:translateX(-110%);animation:swim 2.3s cubic-bezier(.4,.05,.45,1) forwards;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));z-index:2}
+.trout .tail{transform-origin:96px 92px;animation:wag .3s ease-in-out infinite alternate}
+.trout .pfin{transform-origin:420px 118px;animation:wag2 .45s ease-in-out infinite alternate}
+.trout .sway{transform-origin:300px 92px;animation:sway .6s ease-in-out infinite alternate}
+.trout .bub circle{animation:bub 1.4s ease-out infinite;opacity:0}
+.trout .bub circle:nth-child(2){animation-delay:.45s}.trout .bub circle:nth-child(3){animation-delay:.9s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes bub{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-34px)}}
 #intro .roe{position:absolute;z-index:1;top:calc(46% + min(3vw,22px));width:20px;height:20px;border-radius:50%;opacity:0;
   background:radial-gradient(circle at 33% 28%,#fff4e6 0 8%,#ff8a45 28%,#ee4d16 65%,#a32806);animation:drop 1.1s ease-out forwards}
 #intro .brand{position:absolute;left:0;right:0;top:calc(46% + min(14vw,110px));text-align:center;color:#fff;font-family:var(--display);font-size:clamp(28px,5vw,48px);opacity:0;animation:fadeIn .6s ease 1.25s forwards}
 @keyframes swim{0%{transform:translate(-110%,0)}30%{transform:translate(calc(30vw - 50%),-16px)}55%{transform:translate(calc(50vw - 50%),6px)}75%{transform:translate(calc(66vw - 50%),-8px)}100%{transform:translate(105vw,-4px)}}
-@keyframes wag{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
-@keyframes wag2{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
+@keyframes wag{from{transform:rotate(-17deg) scaleX(.92)}to{transform:rotate(17deg) scaleX(.92)}}
+@keyframes wag2{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
 @keyframes drop{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-46px) scale(.7)}}
 @keyframes fadeIn{to{opacity:1}}
 @keyframes introOut{to{opacity:0;visibility:hidden}}
@@ -226,7 +257,8 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ticker div,.egg{animation:none}
+  .ticker div,.egg,.count i,.pond .trout,.trout *{animation:none!important}
+  .pond{display:none}
   .intro #intro{display:none}
 }
 </style>
@@ -235,33 +267,57 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
 
 <div id="intro" aria-hidden="true">
   <div class="rays"></div>
-  <svg class="fish" viewBox="0 0 400 140" role="presentation">
+  <svg class="fish trout" viewBox="0 0 530 180" role="presentation">
     <defs>
-      <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#4f6141"/><stop offset=".38" stop-color="#8d9a7a"/><stop offset=".55" stop-color="#d7dfdb"/><stop offset="1" stop-color="#f6f3ec"/>
+      <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#34482e"/><stop offset=".22" stop-color="#5d7347"/><stop offset=".42" stop-color="#9cab8b"/><stop offset=".52" stop-color="#d3dcd6"/><stop offset=".72" stop-color="#f4f3ec"/><stop offset="1" stop-color="#dcd6c6"/>
       </linearGradient>
-      <linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c7a5a"/><stop offset="1" stop-color="#b9b39a"/></linearGradient>
-      <clipPath id="bodyclip"><path id="bodyp" d="M385 72C370 52 330 36 270 34C200 32 140 40 95 52C70 58 55 62 42 66L42 76C60 82 80 88 110 94C160 104 230 108 290 102C340 98 372 88 385 72Z"/></clipPath>
-      <clipPath id="tailclip"><path d="M46 64C30 52 18 40 4 30C10 52 12 62 14 71C12 80 10 92 4 112C18 100 32 88 46 78Z"/></clipPath>
+      <linearGradient id="tir" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4f8c86" stop-opacity="0"/><stop offset=".5" stop-color="#5fa39a" stop-opacity=".35"/><stop offset="1" stop-color="#4f8c86" stop-opacity="0"/></linearGradient>
+      <linearGradient id="tsh" x1="0" y1="0" x2="0" y2="1"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+      <linearGradient id="tfin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b8a64"/><stop offset="1" stop-color="#c8c0a4" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="tlf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b9a6"/><stop offset="1" stop-color="#d79a86" stop-opacity=".85"/></linearGradient>
+      <radialGradient id="tiris" cx=".5" cy=".5" r=".5"><stop offset=".45" stop-color="#2a1d0c"/><stop offset=".55" stop-color="#b08a3a"/><stop offset="1" stop-color="#e6c873"/></radialGradient>
+      <pattern id="tsc" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M0 5A3.5 3.5 0 0 1 7 5" fill="none" stroke="#1d2a1a" stroke-opacity=".13" stroke-width=".7"/></pattern>
+      <filter id="tbl" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="tbl2" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <clipPath id="tbc"><path d="M498 98C492 82 474 66 446 58C410 47 360 40 300 40C240 40 180 50 140 62C120 68 104 74 92 80L92 104C106 110 124 116 146 122C190 134 250 142 310 140C370 138 420 132 455 122C480 115 494 108 498 98Z"/></clipPath>
+      <clipPath id="ttc"><path d="M96 80C78 70 56 52 30 36C26 34 20 36 22 42C30 62 36 78 38 92C36 106 30 122 22 142C20 148 26 150 30 148C56 132 78 114 96 104Z"/></clipPath>
     </defs>
+    <g class="sway">
     <g class="tail">
-      <path d="M46 64C30 52 18 40 4 30C10 52 12 62 14 71C12 80 10 92 4 112C18 100 32 88 46 78Z" fill="url(#ff)"/>
-      <g clip-path="url(#tailclip)" fill="#2b2f25"><circle cx="15" cy="70" r="2"/><circle cx="16" cy="38" r="1.8"/><circle cx="20" cy="75" r="2.4"/><circle cx="30" cy="72" r="2"/><circle cx="30" cy="42" r="2.3"/><circle cx="33" cy="96" r="2.2"/><circle cx="21" cy="64" r="1.5"/><circle cx="28" cy="52" r="1.5"/><circle cx="15" cy="49" r="1.7"/><circle cx="24" cy="88" r="1.6"/></g>
+      <path d="M96 80C78 70 56 52 30 36C26 34 20 36 22 42C30 62 36 78 38 92C36 106 30 122 22 142C20 148 26 150 30 148C56 132 78 114 96 104Z" fill="url(#tfin)"/>
+      <g clip-path="url(#ttc)"><g stroke="#2f3a27" stroke-opacity=".3" stroke-width=".8" fill="none"><path d="M94 92L28 40"/><path d="M94 92L32 52"/><path d="M94 92L36 66"/><path d="M94 92L38 80"/><path d="M94 92L39 92"/><path d="M94 92L38 104"/><path d="M94 92L36 118"/><path d="M94 92L32 132"/><path d="M94 92L28 144"/></g><g fill="#22281c"><ellipse cx="51" cy="96" rx="1.3" ry="1.0" transform="rotate(161 51 96)"/><ellipse cx="59" cy="63" rx="1.4" ry="1.2" transform="rotate(150 59 63)"/><ellipse cx="82" cy="65" rx="2.1" ry="2.0" transform="rotate(46 82 65)"/><ellipse cx="44" cy="73" rx="2.3" ry="1.8" transform="rotate(49 44 73)"/><ellipse cx="84" cy="54" rx="1.4" ry="1.3" transform="rotate(66 84 54)"/><ellipse cx="49" cy="86" rx="2.3" ry="2.1" transform="rotate(180 49 86)"/><ellipse cx="31" cy="83" rx="2.0" ry="1.4" transform="rotate(51 31 83)"/><ellipse cx="62" cy="78" rx="2.2" ry="1.8" transform="rotate(180 62 78)"/><ellipse cx="57" cy="120" rx="1.8" ry="1.6" transform="rotate(48 57 120)"/><ellipse cx="78" cy="91" rx="1.1" ry="1.1" transform="rotate(157 78 91)"/><ellipse cx="58" cy="100" rx="1.3" ry="1.0" transform="rotate(52 58 100)"/><ellipse cx="34" cy="57" rx="1.5" ry="1.4" transform="rotate(148 34 57)"/><ellipse cx="26" cy="141" rx="1.7" ry="1.6" transform="rotate(83 26 141)"/><ellipse cx="49" cy="85" rx="1.6" ry="1.2" transform="rotate(95 49 85)"/><ellipse cx="23" cy="114" rx="2.2" ry="1.7" transform="rotate(116 23 114)"/><ellipse cx="47" cy="79" rx="2.3" ry="2.1" transform="rotate(24 47 79)"/><ellipse cx="58" cy="42" rx="2.3" ry="2.2" transform="rotate(180 58 42)"/><ellipse cx="83" cy="136" rx="2.3" ry="2.1" transform="rotate(48 83 136)"/><ellipse cx="57" cy="144" rx="2.1" ry="1.7" transform="rotate(29 57 144)"/><ellipse cx="74" cy="122" rx="2.2" ry="1.8" transform="rotate(84 74 122)"/><ellipse cx="84" cy="114" rx="2.1" ry="2.0" transform="rotate(103 84 114)"/><ellipse cx="36" cy="60" rx="2.1" ry="1.7" transform="rotate(25 36 60)"/><ellipse cx="23" cy="78" rx="1.9" ry="1.8" transform="rotate(59 23 78)"/><ellipse cx="41" cy="142" rx="1.5" ry="1.2" transform="rotate(103 41 142)"/><ellipse cx="62" cy="97" rx="1.6" ry="1.7" transform="rotate(164 62 97)"/><ellipse cx="37" cy="53" rx="1.6" ry="1.5" transform="rotate(29 37 53)"/></g></g>
+      <path d="M30 36C26 34 20 36 22 42C30 62 36 78 38 92C36 106 30 122 22 142C20 148 26 150 30 148" fill="none" stroke="#596347" stroke-opacity=".5" stroke-width="1.2"/>
     </g>
-    <path d="M200 35C210 14 232 8 250 12C248 22 244 30 240 35Z" fill="url(#ff)"/>
-    <g fill="#2b2f25"><circle cx="215" cy="24" r="1.6"/><circle cx="222" cy="29" r="1.6"/><circle cx="233" cy="18" r="1.6"/><circle cx="226" cy="20" r="1.6"/></g>
-    <path d="M110 49C113 40 122 39 125 46Z" fill="#6c7a5a"/>
-    <path d="M140 100C134 110 124 116 112 117C117 108 125 102 134 98Z" fill="#c9b7a2"/>
-    <path d="M200 106C192 116 182 122 170 123C176 114 185 108 196 104Z" fill="#c9b7a2"/>
-    <use href="#bodyp" fill="url(#fb)"/>
-    <g clip-path="url(#bodyclip)">
-      <path d="M60 71C150 64 250 64 370 72" stroke="#e98b8a" stroke-width="15" stroke-linecap="round" fill="none" opacity=".75"/>
-      <g fill="#2b2f25"><circle cx="154" cy="50" r="2.6"/><circle cx="81" cy="65" r="2.2"/><circle cx="186" cy="45" r="1.7"/><circle cx="183" cy="62" r="1.8"/><circle cx="125" cy="61" r="3.1"/><circle cx="227" cy="50" r="3.2"/><circle cx="102" cy="59" r="2.1"/><circle cx="297" cy="45" r="2.5"/><circle cx="245" cy="49" r="2.5"/><circle cx="257" cy="53" r="2.1"/><circle cx="290" cy="58" r="2"/><circle cx="272" cy="47" r="3.2"/><circle cx="94" cy="62" r="2.8"/><circle cx="254" cy="62" r="2.5"/><circle cx="314" cy="49" r="2.7"/><circle cx="232" cy="57" r="2.3"/><circle cx="304" cy="63" r="2.4"/><circle cx="253" cy="41" r="2.7"/><circle cx="143" cy="56" r="2.7"/><circle cx="67" cy="67" r="1.9"/><circle cx="313" cy="43" r="2.3"/><circle cx="219" cy="63" r="2.9"/><circle cx="164" cy="64" r="3.1"/><circle cx="200" cy="52" r="2.2"/><circle cx="118" cy="52" r="1.9"/><circle cx="335" cy="56" r="1.8"/></g>
+    <path d="M258 44C262 26 272 10 284 6C298 4 312 14 322 30C324 36 322 40 318 42Z" fill="url(#tfin)" opacity=".95"/>
+    <g stroke="#2f3a27" stroke-opacity=".35" stroke-width=".8" fill="none"><path d="M262 42L264 30"/><path d="M270 42L272 16"/><path d="M278 42L280 8"/><path d="M286 42L288 6"/><path d="M294 42L298 7"/><path d="M302 42L306 12"/><path d="M310 42L314 22"/><path d="M316 42L320 32"/></g>
+    <g fill="#22281c"><ellipse cx="297" cy="33" rx="1.2" ry="1.0" transform="rotate(12 297 33)"/><ellipse cx="304" cy="31" rx="1.0" ry="0.8" transform="rotate(70 304 31)"/><ellipse cx="311" cy="28" rx="1.5" ry="1.5" transform="rotate(145 311 28)"/><ellipse cx="308" cy="17" rx="1.4" ry="1.3" transform="rotate(140 308 17)"/><ellipse cx="296" cy="34" rx="1.0" ry="1.1" transform="rotate(40 296 34)"/><ellipse cx="285" cy="39" rx="1.8" ry="1.6" transform="rotate(152 285 39)"/><ellipse cx="269" cy="39" rx="1.4" ry="1.2" transform="rotate(153 269 39)"/><ellipse cx="282" cy="28" rx="1.4" ry="1.1" transform="rotate(72 282 28)"/><ellipse cx="299" cy="33" rx="1.0" ry="1.0" transform="rotate(149 299 33)"/><ellipse cx="268" cy="18" rx="1.7" ry="1.4" transform="rotate(80 268 18)"/><ellipse cx="303" cy="15" rx="1.9" ry="1.9" transform="rotate(18 303 15)"/><ellipse cx="306" cy="20" rx="1.6" ry="1.3" transform="rotate(62 306 20)"/></g>
+    <path d="M148 62C152 50 166 46 172 54C170 58 164 60 160 62Z" fill="#6d7d55"/><g fill="#22281c"><ellipse cx="153" cy="53" rx="1.2" ry="1.2" transform="rotate(36 153 53)"/><ellipse cx="168" cy="59" rx="1.1" ry="0.8" transform="rotate(159 168 59)"/><ellipse cx="159" cy="53" rx="1.2" ry="1.0" transform="rotate(39 159 53)"/></g>
+    <path d="M214 134C200 142 186 152 170 162C184 164 204 154 220 138Z" fill="url(#tlf)"/>
+    <path d="M214 134C200 142 186 152 170 162" stroke="#fff" stroke-width="2" stroke-opacity=".85" fill="none"/>
+    <path d="M296 138C284 146 270 158 258 168C270 168 288 160 300 146Z" fill="url(#tlf)"/>
+    <path d="M296 138C284 146 270 158 258 168" stroke="#fff" stroke-width="2" stroke-opacity=".85" fill="none"/>
+    <path d="M498 98C492 82 474 66 446 58C410 47 360 40 300 40C240 40 180 50 140 62C120 68 104 74 92 80L92 104C106 110 124 116 146 122C190 134 250 142 310 140C370 138 420 132 455 122C480 115 494 108 498 98Z" fill="url(#tb)"/>
+    <g clip-path="url(#tbc)">
+      <path d="M96 93C180 92 300 90 450 100" stroke="#ef7f8c" stroke-width="24" fill="none" opacity=".75" filter="url(#tbl)"/>
+      <path d="M110 92C200 91 300 89 440 98" stroke="#f4a0a8" stroke-width="8" fill="none" opacity=".55" filter="url(#tbl2)"/>
+      <path d="M498 98C492 82 474 66 446 58C410 47 360 40 300 40C240 40 180 50 140 62C120 68 104 74 92 80L92 104C106 110 124 116 146 122C190 134 250 142 310 140C370 138 420 132 455 122C480 115 494 108 498 98Z" fill="url(#tir)"/>
+      <path d="M498 98C492 82 474 66 446 58C410 47 360 40 300 40C240 40 180 50 140 62C120 68 104 74 92 80L92 104C106 110 124 116 146 122C190 134 250 142 310 140C370 138 420 132 455 122C480 115 494 108 498 98Z" fill="url(#tsc)"/>
+      <ellipse cx="300" cy="60" rx="150" ry="7" fill="#fff" opacity=".28" filter="url(#tbl2)"/>
+      <g fill="#20261a"><ellipse cx="259" cy="72" rx="2.9" ry="2.5" transform="rotate(130 259 72)"/><ellipse cx="392" cy="58" rx="2.7" ry="2.3" transform="rotate(157 392 58)"/><ellipse cx="372" cy="55" rx="1.8" ry="1.3" transform="rotate(177 372 55)"/><ellipse cx="319" cy="73" rx="2.0" ry="1.7" transform="rotate(157 319 73)"/><ellipse cx="325" cy="74" rx="2.7" ry="2.0" transform="rotate(9 325 74)"/><ellipse cx="173" cy="67" rx="1.4" ry="1.2" transform="rotate(112 173 67)"/><ellipse cx="305" cy="52" rx="1.7" ry="1.4" transform="rotate(1 305 52)"/><ellipse cx="329" cy="67" rx="1.8" ry="1.9" transform="rotate(21 329 67)"/><ellipse cx="344" cy="61" rx="1.7" ry="1.4" transform="rotate(17 344 61)"/><ellipse cx="296" cy="48" rx="1.5" ry="1.2" transform="rotate(17 296 48)"/><ellipse cx="426" cy="77" rx="1.3" ry="1.0" transform="rotate(13 426 77)"/><ellipse cx="265" cy="91" rx="2.0" ry="1.4" transform="rotate(161 265 91)"/><ellipse cx="176" cy="81" rx="1.9" ry="1.5" transform="rotate(3 176 81)"/><ellipse cx="428" cy="75" rx="1.5" ry="1.2" transform="rotate(25 428 75)"/><ellipse cx="114" cy="79" rx="2.1" ry="2.0" transform="rotate(48 114 79)"/><ellipse cx="258" cy="56" rx="2.5" ry="1.9" transform="rotate(164 258 56)"/><ellipse cx="237" cy="67" rx="3.0" ry="2.1" transform="rotate(151 237 67)"/><ellipse cx="210" cy="88" rx="1.7" ry="1.4" transform="rotate(154 210 88)"/><ellipse cx="322" cy="49" rx="3.0" ry="2.3" transform="rotate(66 322 49)"/><ellipse cx="113" cy="83" rx="2.7" ry="2.3" transform="rotate(19 113 83)"/><ellipse cx="140" cy="80" rx="1.7" ry="1.6" transform="rotate(95 140 80)"/><ellipse cx="315" cy="50" rx="2.3" ry="2.3" transform="rotate(34 315 50)"/><ellipse cx="396" cy="59" rx="1.6" ry="1.6" transform="rotate(156 396 59)"/><ellipse cx="192" cy="63" rx="2.6" ry="2.6" transform="rotate(50 192 63)"/><ellipse cx="337" cy="64" rx="2.1" ry="1.5" transform="rotate(12 337 64)"/><ellipse cx="144" cy="65" rx="2.9" ry="2.3" transform="rotate(180 144 65)"/><ellipse cx="239" cy="68" rx="2.8" ry="2.5" transform="rotate(133 239 68)"/><ellipse cx="168" cy="83" rx="1.4" ry="1.1" transform="rotate(143 168 83)"/><ellipse cx="326" cy="74" rx="1.4" ry="1.1" transform="rotate(52 326 74)"/><ellipse cx="357" cy="52" rx="2.0" ry="1.6" transform="rotate(11 357 52)"/><ellipse cx="168" cy="72" rx="2.3" ry="1.7" transform="rotate(92 168 72)"/><ellipse cx="156" cy="75" rx="1.9" ry="1.8" transform="rotate(133 156 75)"/><ellipse cx="303" cy="49" rx="1.4" ry="1.0" transform="rotate(91 303 49)"/><ellipse cx="341" cy="90" rx="1.3" ry="1.2" transform="rotate(123 341 90)"/><ellipse cx="132" cy="74" rx="1.5" ry="1.1" transform="rotate(115 132 74)"/><ellipse cx="290" cy="79" rx="2.8" ry="2.7" transform="rotate(180 290 79)"/><ellipse cx="153" cy="91" rx="1.9" ry="1.4" transform="rotate(121 153 91)"/><ellipse cx="407" cy="77" rx="2.0" ry="2.0" transform="rotate(127 407 77)"/><ellipse cx="299" cy="73" rx="1.9" ry="1.8" transform="rotate(155 299 73)"/><ellipse cx="134" cy="67" rx="1.5" ry="1.2" transform="rotate(106 134 67)"/><ellipse cx="350" cy="65" rx="2.5" ry="2.3" transform="rotate(112 350 65)"/><ellipse cx="263" cy="71" rx="2.2" ry="1.9" transform="rotate(79 263 71)"/><ellipse cx="308" cy="67" rx="1.7" ry="1.6" transform="rotate(127 308 67)"/><ellipse cx="367" cy="78" rx="2.1" ry="2.2" transform="rotate(94 367 78)"/><ellipse cx="209" cy="80" rx="1.6" ry="1.2" transform="rotate(87 209 80)"/><ellipse cx="328" cy="66" rx="2.8" ry="2.3" transform="rotate(170 328 66)"/><ellipse cx="193" cy="79" rx="2.7" ry="2.6" transform="rotate(51 193 79)"/><ellipse cx="400" cy="64" rx="2.3" ry="1.9" transform="rotate(34 400 64)"/><ellipse cx="154" cy="73" rx="2.8" ry="2.0" transform="rotate(16 154 73)"/><ellipse cx="424" cy="64" rx="1.6" ry="1.4" transform="rotate(70 424 64)"/><ellipse cx="415" cy="76" rx="2.0" ry="1.7" transform="rotate(172 415 76)"/><ellipse cx="214" cy="86" rx="3.0" ry="2.5" transform="rotate(19 214 86)"/><ellipse cx="383" cy="60" rx="2.3" ry="2.2" transform="rotate(71 383 60)"/><ellipse cx="298" cy="58" rx="2.6" ry="1.9" transform="rotate(34 298 58)"/><ellipse cx="244" cy="58" rx="2.6" ry="2.1" transform="rotate(36 244 58)"/><ellipse cx="373" cy="91" rx="1.5" ry="1.1" transform="rotate(137 373 91)"/><ellipse cx="326" cy="83" rx="2.9" ry="2.8" transform="rotate(51 326 83)"/><ellipse cx="382" cy="59" rx="2.5" ry="2.4" transform="rotate(136 382 59)"/><ellipse cx="346" cy="56" rx="1.8" ry="1.4" transform="rotate(178 346 56)"/><ellipse cx="422" cy="69" rx="3.0" ry="2.3" transform="rotate(179 422 69)"/><ellipse cx="409" cy="58" rx="2.9" ry="2.7" transform="rotate(33 409 58)"/><ellipse cx="259" cy="56" rx="2.8" ry="2.0" transform="rotate(140 259 56)"/><ellipse cx="298" cy="86" rx="2.7" ry="2.7" transform="rotate(118 298 86)"/><ellipse cx="218" cy="91" rx="1.5" ry="1.5" transform="rotate(164 218 91)"/><ellipse cx="415" cy="59" rx="1.7" ry="1.4" transform="rotate(22 415 59)"/><ellipse cx="433" cy="70" rx="2.6" ry="2.1" transform="rotate(4 433 70)"/><ellipse cx="225" cy="56" rx="2.0" ry="1.8" transform="rotate(70 225 56)"/><ellipse cx="271" cy="47" rx="2.7" ry="1.9" transform="rotate(8 271 47)"/><ellipse cx="167" cy="71" rx="2.6" ry="2.0" transform="rotate(38 167 71)"/><ellipse cx="440" cy="78" rx="2.2" ry="2.0" transform="rotate(112 440 78)"/><ellipse cx="348" cy="98" rx="1.8" ry="1.3" transform="rotate(56 348 98)"/><ellipse cx="231" cy="99" rx="1.7" ry="1.5" transform="rotate(42 231 99)"/><ellipse cx="250" cy="102" rx="1.4" ry="1.2" transform="rotate(97 250 102)"/><ellipse cx="350" cy="102" rx="1.5" ry="1.2" transform="rotate(36 350 102)"/><ellipse cx="353" cy="98" rx="1.5" ry="1.1" transform="rotate(137 353 98)"/><ellipse cx="156" cy="92" rx="1.3" ry="1.2" transform="rotate(11 156 92)"/><ellipse cx="249" cy="97" rx="1.6" ry="1.5" transform="rotate(125 249 97)"/><ellipse cx="151" cy="94" rx="1.7" ry="1.5" transform="rotate(103 151 94)"/><ellipse cx="192" cy="98" rx="1.1" ry="0.9" transform="rotate(121 192 98)"/><ellipse cx="251" cy="93" rx="1.3" ry="0.9" transform="rotate(66 251 93)"/><ellipse cx="160" cy="101" rx="1.0" ry="0.8" transform="rotate(58 160 101)"/><ellipse cx="133" cy="95" rx="1.6" ry="1.2" transform="rotate(127 133 95)"/><ellipse cx="154" cy="101" rx="1.1" ry="1.0" transform="rotate(64 154 101)"/><ellipse cx="295" cy="100" rx="1.7" ry="1.2" transform="rotate(162 295 100)"/></g>
+      <path d="M104 92C200 90 320 88 432 97" stroke="#3c4636" stroke-opacity=".35" stroke-width="1.1" stroke-dasharray="2 3" fill="none"/>
+      <ellipse cx="452" cy="104" rx="28" ry="20" fill="#e5788a" opacity=".55" filter="url(#tbl2)"/>
+      <path d="M498 98C492 82 474 66 446 58C410 47 360 40 300 40C240 40 180 50 140 62C120 68 104 74 92 80L92 104C106 110 124 116 146 122C190 134 250 142 310 140C370 138 420 132 455 122C480 115 494 108 498 98Z" fill="url(#tsh)"/>
     </g>
-    <path d="M338 47C326 62 326 84 340 98" stroke="#7d6a62" stroke-width="2.2" fill="none" opacity=".7"/>
-    <path d="M385 72L371 77" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="360" cy="63" r="6.5" fill="#efe2c0"/><circle cx="361" cy="63" r="3.8" fill="#121212"/><circle cx="359.6" cy="61.6" r="1.2" fill="#fff"/>
-    <g class="fin"><path d="M318 92C305 104 292 112 278 115C286 104 297 96 312 90Z" fill="#c9b7a2"/></g>
+    <path d="M430 62C414 80 412 108 428 128" stroke="#6e5b55" stroke-width="2" fill="none" opacity=".75"/>
+    <path d="M436 64C424 82 422 106 434 124" stroke="#fff" stroke-width="1" fill="none" opacity=".35"/>
+    <path d="M498 98C488 103 476 105 463 103" stroke="#5c4540" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <circle cx="485" cy="86" r="1.5" fill="#2c2420"/>
+    <circle cx="462" cy="84" r="9.5" fill="url(#tiris)"/><circle cx="463" cy="84" r="4.8" fill="#0b0b0b"/><circle cx="460" cy="81" r="2" fill="#fff"/><circle cx="465.5" cy="86.5" r=".9" fill="#fff" opacity=".7"/>
+    <g class="pfin"><path d="M420 116C404 124 384 138 366 152C376 154 396 148 412 136C420 130 424 122 420 116Z" fill="url(#tlf)" opacity=".92"/>
+      <g stroke="#8d5f52" stroke-opacity=".35" stroke-width=".7" fill="none"><path d="M418 118L372 150"/><path d="M418 120L382 150"/><path d="M419 122L394 146"/><path d="M419 124L404 140"/></g></g>
+    </g>
+    <g class="bub" fill="none" stroke="#cfeeea" stroke-opacity=".8" stroke-width="1.4"><circle cx="512" cy="88" r="3.5"/><circle cx="518" cy="80" r="2.5"/><circle cx="510" cy="72" r="2"/></g>
   </svg>
   <i class="roe" style="left:14%;animation-delay:.55s"></i>
   <i class="roe" style="left:24%;animation-delay:.72s;width:15px;height:15px"></i>
@@ -295,6 +351,7 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
 <section class="hero pad">
   <div class="wrap hgrid">
     <div class="htext">
+      <p class="count" id="count" hidden><i></i><span id="countT"></span></p>
       <h1 data-i="h1">Ікра форелі до святкового столу</h1>
       <p class="lead" data-i="lead">Цільне зерно, малосол, без зайвої рідини. Відправляємо InPost по всій Польщі, по Варшаві привеземо самі.</p>
       <div class="ctas">
@@ -328,8 +385,8 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
 <section class="sec pad" id="how">
   <div class="wrap how">
     <figure>
-      <img src="img/toast-760.webp" srcset="img/toast-480.webp 480w, img/toast-760.webp 760w" sizes="(max-width: 860px) 100vw, 42vw" width="760" height="950" loading="lazy" decoding="async" alt="Бутерброди з маслом і червоною ікрою форелі" data-ia="alt2">
-      <figcaption data-i="cap">Хліб, вершкове масло й ікра — класика святкового столу.</figcaption>
+      <div class="lens" id="lens"><img src="img/roe-1024.webp" srcset="img/roe-600.webp 600w, img/roe-1024.webp 1024w" sizes="(max-width: 860px) 100vw, 42vw" width="1024" height="683" loading="lazy" decoding="async" alt="Червона ікра форелі зблизька: цільне зерно" data-ia="alt2"><div class="glass" id="glass"></div></div>
+      <figcaption data-i="cap">Наведіть або торкніться фото — роздивіться зерно ближче.</figcaption>
     </figure>
     <div>
       <h2 data-i="howh">Як замовити</h2>
@@ -394,10 +451,11 @@ footer{background:var(--fjord);color:#d7e8e5;padding-block:44px}
 
 <footer class="pad">
   <div class="wrap foot">
-    <span class="logo"><span class="dot"></span>Ikra Deluxe</span>
+    <span class="logo"><img class="flogo" src="img/logo-160.webp" width="56" height="56" alt="" loading="lazy">Ikra Deluxe</span>
     <a href="tel:+48883297520">+48 883 297 520</a>
     <span><a href="https://www.instagram.com/ikra_deluxe.pl" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/61580341443861" target="_blank" rel="noopener">Facebook</a> &nbsp;·&nbsp; <a href="https://wa.me/48883297520" target="_blank" rel="noopener">WhatsApp</a></span>
   </div>
+  <div class="pond" id="pond" aria-hidden="true"></div>
 </footer>
 
 <div class="mbar">
@@ -413,7 +471,7 @@ n1:"Ціни",n2:"Доставка",n3:"Питання",n4:"Замовити",h1
 lead:"Цільне зерно, малосол, без зайвої рідини. Відправляємо InPost по всій Польщі, по Варшаві привеземо самі.",
 c1:"Замовити в WhatsApp",c2:"Розрахувати замовлення",save:"дві банки",
 f1:"Цільне зерно",f1d:"ікринка до ікринки, без зайвої рідини",f2:"Малосол",f2d:"ніжний смак, не пересолена",f3:"До 2 місяців",f3d:"термін зберігання в холодильнику",f4:"InPost по Польщі",f4d:"відправка наступного дня",
-cap:"Хліб, вершкове масло й ікра — класика святкового столу.",howh:"Як замовити",
+cap:"Наведіть або торкніться фото — роздивіться зерно ближче.",howh:"Як замовити",
 s1:"Напишіть нам",s1d:"Через форму нижче, у WhatsApp або Messenger.",s2:"Оплатіть",s2d:"BLIK або банківським переказом. Реквізити надішлемо в повідомленні.",s3:"Отримайте",s3d:"InPost у ваш пачкомат, зазвичай за 1–2 дні. По Варшаві привеземо самі.",
 oh:"Замовлення",qL:"Кількість банок по 500 г",dL:"Доставка",o1:"InPost пачкомат",o2:"По Варшаві",nameL:"Ім'я",phoneL:"Телефон",noteL:"Коментар",tot:"Разом",
 sw:"Надіслати в WhatsApp",sm:"Надіслати в Messenger",call:"Або зателефонуйте:",
@@ -421,7 +479,7 @@ fh:"Питання",q1:"Яка це ікра?",a1:"Червона ікра фо�
 q2:"Скільки зберігається?",a2:"До 2 місяців у холодильнику в закритій банці. Відкриту банку краще з'їсти за кілька днів.",
 q3:"Скільки коштує доставка?",a3:"InPost по всій Польщі — 20 zł. Доставку по Варшаві узгоджуємо в повідомленні.",
 q4:"Як оплатити?",a4:"BLIK або банківським переказом. Реквізити надішлемо після підтвердження замовлення.",
-mb:"за 500 г",mbc:"Замовити",alt1:"Три банки червоної ікри форелі по 500 г",alt2:"Бутерброди з маслом і червоною ікрою форелі",
+mb:"за 500 г",mbc:"Замовити",alt1:"Три банки червоної ікри форелі по 500 г",alt2:"Червона ікра форелі зблизька: цільне зерно",
 g:"г",kg:"кг",jar:"банка",aIn:"Пачкомат InPost (код або адреса)",aWaw:"Адреса у Варшаві",phIn:"WAW123M",phWaw:"вул. Пулавська 12",notePh:"Наприклад: на 24 грудня",agree:"узгодимо",
 hPair:"Дві банки (1 кг) — 350 zł замість 360.",hAdd:"Додайте ще одну банку: 1 кг коштує 350 zł.",hWaw:"Вартість доставки по Варшаві підтвердимо в повідомленні.",
 err:"Вкажіть ім'я, телефон і адресу доставки.",
@@ -432,7 +490,7 @@ n1:"Ceny",n2:"Dostawa",n3:"Pytania",n4:"Zamów",h1:"Kawior z pstrąga na świąt
 lead:"Całe ziarno, lekko solony, bez zbędnej zalewy. Wysyłamy InPostem w całej Polsce, po Warszawie dowozimy sami.",
 c1:"Zamów przez WhatsApp",c2:"Oblicz zamówienie",save:"dwa słoiki",
 f1:"Całe ziarno",f1d:"ziarenko przy ziarenku, bez zbędnej zalewy",f2:"Lekko solony",f2d:"delikatny smak, nie przesolony",f3:"Do 2 miesięcy",f3d:"przechowywania w lodówce",f4:"InPost w całej Polsce",f4d:"wysyłka następnego dnia",
-cap:"Chleb, masło i kawior — klasyka świątecznego stołu.",howh:"Jak zamówić",
+cap:"Najedź lub dotknij zdjęcia — zobacz ziarno z bliska.",howh:"Jak zamówić",
 s1:"Napisz do nas",s1d:"Przez formularz poniżej, na WhatsApp lub Messenger.",s2:"Zapłać",s2d:"BLIK lub przelewem. Dane do płatności wyślemy w wiadomości.",s3:"Odbierz",s3d:"InPost do Twojego paczkomatu, zwykle w 1–2 dni. W Warszawie dowieziemy sami.",
 oh:"Zamówienie",qL:"Liczba słoików po 500 g",dL:"Dostawa",o1:"Paczkomat InPost",o2:"Po Warszawie",nameL:"Imię",phoneL:"Telefon",noteL:"Komentarz",tot:"Razem",
 sw:"Wyślij na WhatsApp",sm:"Wyślij na Messenger",call:"Lub zadzwoń:",
@@ -440,7 +498,7 @@ fh:"Pytania",q1:"Jaki to kawior?",a1:"Czerwony kawior z pstrąga: całe ziarno, 
 q2:"Jak długo można go przechowywać?",a2:"Do 2 miesięcy w lodówce w zamkniętym słoiku. Otwarty słoik najlepiej zjeść w ciągu kilku dni.",
 q3:"Ile kosztuje dostawa?",a3:"InPost w całej Polsce — 20 zł. Dostawę po Warszawie ustalamy w wiadomości.",
 q4:"Jak zapłacić?",a4:"BLIK lub przelewem. Dane do płatności wyślemy po potwierdzeniu zamówienia.",
-mb:"za 500 g",mbc:"Zamów",alt1:"Trzy słoiki czerwonego kawioru z pstrąga po 500 g",alt2:"Kanapki z masłem i kawiorem z pstrąga",
+mb:"za 500 g",mbc:"Zamów",alt1:"Trzy słoiki czerwonego kawioru z pstrąga po 500 g",alt2:"Kawior z pstrąga z bliska: całe ziarno",
 g:"g",kg:"kg",jar:"słoik",aIn:"Paczkomat InPost (kod lub adres)",aWaw:"Adres w Warszawie",phIn:"WAW123M",phWaw:"ul. Puławska 12",notePh:"Np. na 24 grudnia",agree:"ustalimy",
 hPair:"Dwa słoiki (1 kg) — 350 zł zamiast 360.",hAdd:"Dodaj jeszcze jeden słoik: 1 kg kosztuje 350 zł.",hWaw:"Koszt dostawy po Warszawie potwierdzimy w wiadomości.",
 err:"Podaj imię, telefon i adres dostawy.",
@@ -451,7 +509,7 @@ n1:"Цены",n2:"Доставка",n3:"Вопросы",n4:"Заказать",h1
 lead:"Цельное зерно, малосол, без лишней жидкости. Отправляем InPost по всей Польше, по Варшаве привезём сами.",
 c1:"Заказать в WhatsApp",c2:"Рассчитать заказ",save:"две банки",
 f1:"Цельное зерно",f1d:"икринка к икринке, без лишней жидкости",f2:"Малосол",f2d:"нежный вкус, не пересолена",f3:"До 2 месяцев",f3d:"срок хранения в холодильнике",f4:"InPost по Польше",f4d:"отправка на следующий день",
-cap:"Хлеб, сливочное масло и икра — классика праздничного стола.",howh:"Как заказать",
+cap:"Наведите или коснитесь фото — рассмотрите зерно поближе.",howh:"Как заказать",
 s1:"Напишите нам",s1d:"Через форму ниже, в WhatsApp или Messenger.",s2:"Оплатите",s2d:"BLIK или банковским переводом. Реквизиты пришлём в сообщении.",s3:"Получите",s3d:"InPost в ваш пачкомат, обычно за 1–2 дня. По Варшаве привезём сами.",
 oh:"Заказ",qL:"Количество банок по 500 г",dL:"Доставка",o1:"Пачкомат InPost",o2:"По Варшаве",nameL:"Имя",phoneL:"Телефон",noteL:"Комментарий",tot:"Итого",
 sw:"Отправить в WhatsApp",sm:"Отправить в Messenger",call:"Или позвоните:",
@@ -459,7 +517,7 @@ fh:"Вопросы",q1:"Какая это икра?",a1:"Красная икра
 q2:"Сколько хранится?",a2:"До 2 месяцев в холодильнике в закрытой банке. Открытую банку лучше съесть за несколько дней.",
 q3:"Сколько стоит доставка?",a3:"InPost по всей Польше — 20 zł. Доставку по Варшаве согласуем в сообщении.",
 q4:"Как оплатить?",a4:"BLIK или банковским переводом. Реквизиты пришлём после подтверждения заказа.",
-mb:"за 500 г",mbc:"Заказать",alt1:"Три банки красной икры форели по 500 г",alt2:"Бутерброды с маслом и красной икрой форели",
+mb:"за 500 г",mbc:"Заказать",alt1:"Три банки красной икры форели по 500 г",alt2:"Красная икра форели крупным планом: цельное зерно",
 g:"г",kg:"кг",jar:"банка",aIn:"Пачкомат InPost (код или адрес)",aWaw:"Адрес в Варшаве",phIn:"WAW123M",phWaw:"ул. Пулавская 12",notePh:"Например: к 24 декабря",agree:"согласуем",
 hPair:"Две банки (1 кг) — 350 zł вместо 360.",hAdd:"Добавьте ещё одну банку: 1 кг стоит 350 zł.",hWaw:"Стоимость доставки по Варшаве подтвердим в сообщении.",
 err:"Укажите имя, телефон и адрес доставки.",
@@ -507,15 +565,50 @@ function lang(l){
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
   $("note").placeholder=t("notePh");
   document.querySelectorAll(".wa-direct").forEach(a=>a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t("m0")));
-  render();
+  render();countdown();
 }
 document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{lang(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}});
-function guard(e){if(!valid()){e.preventDefault();$("err").textContent=t("err");const f=["name","phone","addr"].find(id=>id==="phone"?$(id).value.replace(/\D/g,"").length<9:$(id).value.trim().length<(id==="name"?2:3));if(f)$(f).focus();}}
+function guard(e){if(valid()){burst(e.currentTarget,28);return}{e.preventDefault();$("err").textContent=t("err");const f=["name","phone","addr"].find(id=>id==="phone"?$(id).value.replace(/\D/g,"").length<9:$(id).value.trim().length<(id==="name"?2:3));if(f)$(f).focus();}}
 $("wa").addEventListener("click",guard);$("ms").addEventListener("click",guard);
 $("plus").onclick=()=>{q=Math.min(20,q+1);render();};
 $("minus").onclick=()=>{q=Math.max(1,q-1);render();};
 $("f").addEventListener("input",render);$("f").addEventListener("change",render);
 $("f").addEventListener("submit",e=>e.preventDefault());
+
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function burst(el,n){if(calm||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<n;i++){const d=document.createElement("i");d.className="spark";const sc=.6+Math.random()*.9;d.style.transform="translate("+cx+"px,"+cy+"px) scale("+sc+")";document.body.appendChild(d);
+    const a=-Math.PI/2+(Math.random()-.5)*Math.PI*1.4,v=70+Math.random()*150;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform="translate("+(cx+Math.cos(a)*v)+"px,"+(cy+Math.sin(a)*v+60)+"px) scale("+sc*.5+")";d.style.opacity="0";}));
+    setTimeout(()=>d.remove(),1000);}}
+document.querySelectorAll(".egg").forEach(g=>{
+  const wob=()=>{g.classList.remove("wob");void g.offsetWidth;g.classList.add("wob");};
+  g.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")wob();});
+  g.addEventListener("click",()=>{wob();burst(g,12);});
+  g.addEventListener("animationend",e=>{if(e.animationName==="jelly")g.classList.remove("wob");});});
+const CD={uk:{f:["день","дні","днів"],x:"До Святвечора {n} — встигніть замовити",x0:"Сьогодні Святвечір — смачного!",y:"До Нового року {n} — встигніть замовити"},
+  pl:{f:["dzień","dni","dni"],x:"Do Wigilii {n} — zamów na czas",x0:"Dziś Wigilia — smacznego!",y:"Do Nowego Roku {n} — zamów na czas"},
+  ru:{f:["день","дня","дней"],x:"До Сочельника {n} — успейте заказать",x0:"Сегодня Сочельник — приятного аппетита!",y:"До Нового года {n} — успейте заказать"}};
+function plural(n,f){if(L==="pl")return n===1?f[0]:f[1];const a=n%10,b=n%100;return a===1&&b!==11?f[0]:a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2];}
+function countdown(){const el=$("count"),c=CD[L],now=new Date(),y=now.getFullYear(),today=new Date(y,now.getMonth(),now.getDate());
+  let n=Math.round((new Date(y,11,24)-today)/864e5),k="x";
+  if(n<0){n=Math.round((new Date(y+1,0,1)-today)/864e5);k="y";}
+  if(n<0||n>40){el.hidden=true;return}
+  $("countT").textContent=(n===0&&k==="x")?c.x0:c[k].replace("{n}",n+" "+plural(n,c.f));el.hidden=false;}
+const lens=$("lens"),glass=$("glass");
+if(lens){let user=false,t=0;const Z=2.4;
+  const place=(x,y)=>{const w=lens.clientWidth,h=lens.clientHeight,g=glass.offsetWidth/2;x=Math.max(0,Math.min(w,x));y=Math.max(0,Math.min(h,y));
+    glass.style.left=x+"px";glass.style.top=y+"px";glass.style.backgroundImage="url(img/roe-1024.webp)";glass.style.backgroundSize=(w*Z)+"px "+(h*Z)+"px";glass.style.backgroundPosition=(g-x*Z)+"px "+(g-y*Z)+"px";};
+  const at=e=>{const r=lens.getBoundingClientRect();place(e.clientX-r.left,e.clientY-r.top);};
+  lens.addEventListener("pointermove",e=>{user=true;at(e);});
+  lens.addEventListener("pointerdown",e=>{user=true;at(e);});
+  const idle=()=>{if(user)return;t+=.012;const w=lens.clientWidth,h=lens.clientHeight;place(w*(.55+.22*Math.cos(t)),h*(.5+.18*Math.sin(2*t)));if(!calm)requestAnimationFrame(idle);};
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();idle();}}).observe(lens);
+  addEventListener("resize",()=>{if(user){const w=lens.clientWidth,h=lens.clientHeight;place(w*.55,h*.5);}});}
+const pond=$("pond"),fishSvg=document.querySelector("#intro .trout");
+if(pond&&fishSvg&&!calm){const c=fishSvg.cloneNode(true);c.classList.remove("fish");c.querySelector(".bub")?.remove();
+  c.innerHTML=c.innerHTML.replace(/id="t/g,'id="p').replace(/url\(#t/g,"url(#p");pond.appendChild(c);}
+if(!document.documentElement.classList.contains("intro"))$("intro")?.remove();
 const intro=$("intro");
 if(intro){intro.addEventListener("click",()=>document.documentElement.classList.add("skip"));
   intro.addEventListener("animationend",e=>{if(e.target===intro)intro.remove();});}
